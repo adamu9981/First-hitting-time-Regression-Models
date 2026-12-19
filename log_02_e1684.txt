@@ -1,0 +1,114 @@
+== 02_e1684 | 2026-12-19 00:42 | R 4.5.3 | cores = 7 | R_SIM = 1000 | R_CV = 20 ==
+
+n = 284 (interferon 144, observation 140); relapses 196 (69.0%); censored 88; max follow-up 9.64 years
+
+--- Grambsch-Therneau test (use the TRT row and GLOBAL) ---
+         chisq df    p
+TRT    1.65619  1 0.20
+AGE    0.71995  1 0.40
+SEX    0.00802  1 0.93
+GLOBAL 2.32505  3 0.51
+
+--- Table 3 ---
+ Component Parameter Estimate     SE     z        p
+     ln y0   gamma_0  -0.4642 0.0593 -7.82 5.09e-15
+     ln y0 gamma_AGE  -0.0002 0.0039 -0.06 9.56e-01
+     ln y0 gamma_SEX   0.0079 0.0946  0.08 9.33e-01
+        mu    beta_0  -0.0920 0.0795 -1.16 2.47e-01
+        mu  beta_TRT  -0.1949 0.0929 -2.10 3.60e-02
+        mu  beta_AGE   0.0049 0.0036  1.34 1.80e-01
+        mu  beta_SEX  -0.0139 0.1020 -0.14 8.91e-01
+y0_hat = exp(gamma_0) = 0.629; mu_hat: observation -0.092, interferon -0.287 (AGE = 0, SEX = 0)
+
+LRT for beta_TRT = 0: 4.40, p = 0.036
+Gompertzian FHT (lambda >= 0): lambda_hat = 0.0000, boundary LRT = 0.000, p = 1.000
+Unrestricted lambda: -0.40 (SE 0.12), LRT = 3.58, p = 0.058
+
+--- Cure fractions (95% CI, logit-scale delta method) ---
+              est    se    lo    hi
+observation 0.109 0.088 0.021 0.417
+interferon  0.303 0.065 0.192 0.442
+
+--- Model survival, reference patients ---
+             S(5) S(9.64)
+observation 0.268   0.212
+interferon  0.375   0.337
+
+--- Table 4 ---
+                       Model  k    AIC    IBS
+                 Weibull AFT  5 831.42 0.2201
+            Log-logistic AFT  5 794.22 0.2194
+              Log-normal AFT  5 782.63 0.2191
+                      Cox PH  3     NA 0.2170
+        Weibull mixture cure  9 772.22 0.2167
+ Semiparametric mixture cure NA     NA 0.2162
+       Wiener FHT (lambda=0)  7 742.90 0.2169
+ Gompertzian FHT (lambda>=0)  8 744.90 0.2169
+ dIBS_x1000 CI_lo_x1000 CI_hi_x1000 S_inf_Obs
+        3.2         0.2         6.3     0.000
+        2.4        -1.4         6.4     0.000
+        2.2        -0.7         5.2     0.000
+        0.1        -1.7         2.1        NA
+       -0.2        -1.7         1.3     0.234
+       -0.7        -2.3         1.0     0.203
+        0.0         0.0         0.0     0.109
+        0.0         0.0         0.0     0.109
+ S_inf_IFN
+     0.000
+     0.000
+     0.000
+        NA
+     0.349
+     0.315
+     0.303
+     0.303
+Program is running..be patient... done.
+Call:
+smcure(formula = Surv(FAILTIME, FAILCENS) ~ TRT + AGE + SEX, 
+    cureform = ~TRT + AGE + SEX, data = ecog, model = "ph", Var = FALSE)
+
+Cure probability model:
+               Estimate
+(Intercept)  1.36493298
+TRT         -0.58847727
+AGE          0.02033857
+SEX         -0.08696490
+
+
+Failure time distribution model:
+        Estimate
+TRT -0.153595097
+AGE -0.007664013
+SEX  0.099458470
+
+smcure package cure probabilities (check): observation 0.203, interferon 0.315
+
+R version 4.5.3 (2026-03-11 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United States.utf8 
+[2] LC_CTYPE=English_United States.utf8   
+[3] LC_MONETARY=English_United States.utf8
+[4] LC_NUMERIC=C                          
+[5] LC_TIME=English_United States.utf8    
+
+time zone: Asia/Bangkok
+tzcode source: internal
+
+attached base packages:
+[1] parallel  stats     graphics  grDevices utils    
+[6] datasets  methods   base     
+
+other attached packages:
+[1] smcure_2.2       penalized_0.9-53 survival_3.8-6  
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.3    Matrix_1.7-4     
+[3] tools_4.5.3       rstudioapi_0.19.0
+[5] Rcpp_1.1.2        splines_4.5.3    
+[7] grid_4.5.3        lattice_0.22-9   

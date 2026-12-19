@@ -1,0 +1,65 @@
+== 05_nki_followup | 2026-12-19 00:43 | R 4.5.3 | cores = 7 | R_SIM = 1000 | R_CV = 20 ==
+
+Selected M per fold: 9 68 47 38 59 (upper limit 120)
+Log-rank chi2 = 10.6, p = 0.001
+Kaplan-Meier at 15 years: low risk 0.66, high risk 0.37
+
+Full cohort: M = 54; 11 features in the margin, 19 in the drift
+(positive margin coefficient = larger initial margin; positive drift coefficient = drift toward the boundary)
+        Feature  margin   drift
+            Age  0.1102  0.0000
+        QSCN6L1  0.0000  0.0758
+         ZNF533  0.0722  0.0000
+ Contig32125_RC  0.0000  0.0709
+           N1.3  0.0000 -0.0698
+           PRC1 -0.0615  0.0603
+         SCUBE2  0.0554  0.0000
+       IGFBP5.1  0.0000  0.0539
+         PITRM1  0.0000 -0.0511
+         RUNDC1  0.0000  0.0508
+           MMP9 -0.0440  0.0000
+ Contig63649_RC  0.0000  0.0313
+         NUSAP1  0.0000  0.0295
+           RFC4 -0.0295  0.0000
+         STK32B  0.0000 -0.0289
+          EGLN1  0.0000 -0.0278
+        RTN4RL1  0.0240 -0.0096
+        Grade.L  0.0233  0.0000
+           LGP2  0.0082  0.0206
+         HRASLS  0.0000 -0.0183
+         COL4A2 -0.0091  0.0108
+           FLT1  0.0000  0.0091
+          OXCT1  0.0000  0.0087
+ Contig20217_RC  0.0000 -0.0083
+          MS4A7  0.0000 -0.0081
+         GPR126  0.0041  0.0000
+
+R version 4.5.3 (2026-03-11 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United States.utf8 
+[2] LC_CTYPE=English_United States.utf8   
+[3] LC_MONETARY=English_United States.utf8
+[4] LC_NUMERIC=C                          
+[5] LC_TIME=English_United States.utf8    
+
+time zone: Asia/Bangkok
+tzcode source: internal
+
+attached base packages:
+[1] parallel  stats     graphics  grDevices utils    
+[6] datasets  methods   base     
+
+other attached packages:
+[1] smcure_2.2       penalized_0.9-53 survival_3.8-6  
+
+loaded via a namespace (and not attached):
+[1] compiler_4.5.3    Matrix_1.7-4     
+[3] tools_4.5.3       rstudioapi_0.19.0
+[5] Rcpp_1.1.2        splines_4.5.3    
+[7] grid_4.5.3        lattice_0.22-9   
